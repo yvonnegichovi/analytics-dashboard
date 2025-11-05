@@ -41,15 +41,23 @@ class MetricViewSet(viewsets.ModelViewSet):
     queryset = Metric.objects.all()
     serializer_class = MetricSerializer
     permission_classes = [IsAuthenticated]
-    filterset_fields = ['data_source', 'name', 'metric_type']
     
     def get_queryset(self):
         queryset = Metric.objects.all()
         
-        # Filter by date range if provided
+        # Manual filtering by query parameters
+        data_source = self.request.query_params.get('data_source')
+        name = self.request.query_params.get('name')
+        metric_type = self.request.query_params.get('metric_type')
         start_date = self.request.query_params.get('start_date')
         end_date = self.request.query_params.get('end_date')
         
+        if data_source:
+            queryset = queryset.filter(data_source_id=data_source)
+        if name:
+            queryset = queryset.filter(name=name)
+        if metric_type:
+            queryset = queryset.filter(metric_type=metric_type)
         if start_date:
             queryset = queryset.filter(timestamp__gte=start_date)
         if end_date:
