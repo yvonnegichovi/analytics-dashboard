@@ -11,6 +11,7 @@ redis==5.0.1
 
 # Charts and Visualization
 plotly==5.18.0
+numpy==1.26.2
 
 # Environment variables
 python-dotenv==1.0.0

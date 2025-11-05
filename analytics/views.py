@@ -5,7 +5,6 @@ from rest_framework.permissions import IsAuthenticated
 from django.utils import timezone
 from datetime import timedelta
 import plotly.graph_objs as go
-import plotly.express as px
 import json
 
 from .models import DataSource, Metric, AnalyticsJob, Report
